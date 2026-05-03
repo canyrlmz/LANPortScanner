@@ -1,0 +1,282 @@
+{
+  "21": {
+    "service": "FTP (File Transfer Protocol)",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "Kimlik bilgileri açık metin olarak iletilir, MITM saldırılarına açıktır.",
+      "Anonim FTP erişimine izin veriliyor olabilir.",
+      "Brute-force saldırılarına karşı savunmasız olabilir.",
+      "CVE-2010-4221: ProFTPD uzaktan kod çalıştırma açığı.",
+      "Pasif mod port yönlendirme saldırılarına (FTP Bounce) açık olabilir."
+    ],
+    "recommendation": "FTP yerine SFTP veya FTPS kullanın. Anonim erişimi devre dışı bırakın."
+  },
+  "22": {
+    "service": "SSH (Secure Shell)",
+    "risk": "ORTA",
+    "vulnerabilities": [
+      "Zayıf şifre politikası brute-force saldırılarına davetiye çıkarır.",
+      "Eski SSH protokol sürümleri (SSHv1) kritik açıklar içerir.",
+      "CVE-2018-10933: libssh kimlik doğrulamayı atlama açığı.",
+      "Yetkisiz root girişine izin verilebilir (PermitRootLogin yes)."
+    ],
+    "recommendation": "Anahtar tabanlı kimlik doğrulamayı zorunlu kılın. Root girişini devre dışı bırakın. Fail2ban kullanın."
+  },
+  "23": {
+    "service": "Telnet",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "Tüm trafik şifrelenmeden açık metin olarak gönderilir.",
+      "Kullanıcı adı ve şifreler ağda görünür şekilde dolaşır.",
+      "MITM (Man-in-the-Middle) saldırılarına tamamen açıktır.",
+      "Modern ağlarda kullanımı ciddi bir güvenlik ihlali sayılır."
+    ],
+    "recommendation": "Telnet'i derhal devre dışı bırakın. SSH ile değiştirin."
+  },
+  "25": {
+    "service": "SMTP (Simple Mail Transfer Protocol)",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "Açık relay yapılandırması spam gönderimine olanak tanır.",
+      "Kimlik doğrulamasız SMTP, e-posta sahteciliğine (spoofing) açıktır.",
+      "CVE-2020-7247: OpenSMTPD uzaktan kod çalıştırma açığı.",
+      "STARTTLS zorunlu değilse e-postalar şifrelenmez."
+    ],
+    "recommendation": "SMTP relay'i kısıtlayın. SPF, DKIM ve DMARC kayıtlarını yapılandırın. TLS'i zorunlu kılın."
+  },
+  "53": {
+    "service": "DNS (Domain Name System)",
+    "risk": "ORTA",
+    "vulnerabilities": [
+      "DNS zone transfer (AXFR) açıksa ağ haritası ifşa olabilir.",
+      "DNS amplification DDoS saldırılarına alet olunabilir.",
+      "CVE-2008-1447: DNS cache poisoning (Kaminsky açığı).",
+      "Recursive sorgu açıksa DNS spoofing riski artar."
+    ],
+    "recommendation": "Zone transfer'i yalnızca yetkili sunuculara izin verin. DNSSEC uygulayın. Rate limiting ekleyin."
+  },
+  "69": {
+    "service": "TFTP (Trivial File Transfer Protocol)",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "Hiçbir kimlik doğrulama mekanizması yoktur.",
+      "Herkes dosya okuyup yazabilir.",
+      "Ağ cihazı yapılandırma dosyaları ele geçirilebilir.",
+      "UDP tabanlı olduğundan bağlantı doğrulaması yapılmaz."
+    ],
+    "recommendation": "TFTP'yi kapatın. Zorunluysa yalnızca izole bir VLAN'da ve güçlü güvenlik duvarı kurallarıyla kullanın."
+  },
+  "80": {
+    "service": "HTTP (HyperText Transfer Protocol)",
+    "risk": "ORTA",
+    "vulnerabilities": [
+      "Trafik şifrelenmez; oturum çerezleri çalınabilir.",
+      "SQL Injection, XSS ve CSRF saldırılarına açık web uygulamaları barındırabilir.",
+      "Eski sunucu yazılımları (Apache, Nginx) bilinen açıklar içerebilir.",
+      "Clickjacking ve HTTP response splitting saldırılarına açık olabilir."
+    ],
+    "recommendation": "HTTP'yi HTTPS'e yönlendirin. HSTS header'ı ekleyin. Web Application Firewall (WAF) kullanın."
+  },
+  "110": {
+    "service": "POP3 (Post Office Protocol v3)",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "Kimlik bilgileri şifrelenmeden iletilir.",
+      "Brute-force saldırılarına açıktır.",
+      "E-posta içerikleri ağda açık metin olarak görünebilir.",
+      "CVE-2003-0143: Qualcomm Eudora POP3 buffer overflow açığı."
+    ],
+    "recommendation": "POP3S (port 995) kullanın. Mümkünse IMAPS'a geçin. TLS'i zorunlu kılın."
+  },
+  "111": {
+    "service": "RPCbind / Portmapper",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "NFS servislerini ortaya çıkarır ve uzaktan saldırılara zemin hazırlar.",
+      "DoS saldırılarına karşı savunmasız olabilir.",
+      "CVE-2017-8779: rpcbind memory exhaustion açığı.",
+      "Ağ paylaşımlarını keşfetmek için istihbarat toplama aracı olarak kullanılabilir."
+    ],
+    "recommendation": "Dışarıya açık olmamalıdır. Güvenlik duvarıyla 111 portunu filtreleyin."
+  },
+  "135": {
+    "service": "Microsoft RPC (MSRPC / DCOM)",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "CVE-2003-0352: MS03-026 - Blaster solucanının kullandığı kritik RPC açığı.",
+      "Uzaktan kod çalıştırma için yaygın olarak hedef alınır.",
+      "DCOM arayüzleri aracılığıyla yetki yükseltme mümkündür.",
+      "Açık bırakılması ciddi ihlallere yol açabilir."
+    ],
+    "recommendation": "İnternete kapalı olmalıdır. Güvenlik duvarıyla mutlaka filtreleyin. Windows güncellemelerini uygulamayı ihmal etmeyin."
+  },
+  "137": {
+    "service": "NetBIOS Name Service",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "Ağ adlarını ve IP adreslerini ifşa eder.",
+      "NBNS spoofing saldırılarına (Responder) açıktır.",
+      "Windows kimlik bilgisi hırsızlığı saldırılarında kullanılır.",
+      "Ağ yapısı hakkında bilgi toplama imkânı tanır."
+    ],
+    "recommendation": "İnternete açık olmamalıdır. Mümkünse NetBIOS'u devre dışı bırakın."
+  },
+  "139": {
+    "service": "NetBIOS Session Service / SMB",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "CVE-2017-0144: EternalBlue - WannaCry fidye yazılımının kullandığı açık.",
+      "Pass-the-Hash saldırılarına zemin hazırlar.",
+      "Kimlik bilgisi yakalama (credential capture) saldırılarına açıktır.",
+      "Ağ paylaşımlarına yetkisiz erişim sağlanabilir."
+    ],
+    "recommendation": "İnternete kapalı olmalıdır. SMBv1'i devre dışı bırakın. MS17-010 yamasını uygulayın."
+  },
+  "143": {
+    "service": "IMAP (Internet Message Access Protocol)",
+    "risk": "ORTA",
+    "vulnerabilities": [
+      "Şifrelenmemiş kimlik doğrulama bilgileri ağda açık dolaşabilir.",
+      "Brute-force saldırılarına açıktır.",
+      "CVE-2021-38371: Exim IMAP açığı.",
+      "STARTTLS strip saldırısına karşı savunmasız olabilir."
+    ],
+    "recommendation": "IMAPS (port 993) kullanın. TLS'i zorunlu kılın. Başarısız giriş denemelerini izleyin."
+  },
+  "161": {
+    "service": "SNMP (Simple Network Management Protocol)",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "SNMPv1/v2c varsayılan topluluk adları ('public', 'private') güvenlik açığıdır.",
+      "Ağ cihazları hakkında detaylı bilgi ifşa edilebilir.",
+      "CVE-2017-6736: Cisco IOS SNMP uzaktan kod çalıştırma açığı.",
+      "Write erişimi varsa cihaz yapılandırması değiştirilebilir."
+    ],
+    "recommendation": "SNMPv3 ve kimlik doğrulama kullanın. Varsayılan topluluk adlarını değiştirin. SNMP'yi sadece yönetim VLAN'ına kısıtlayın."
+  },
+  "389": {
+    "service": "LDAP (Lightweight Directory Access Protocol)",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "Anonim LDAP sorguları kullanıcı dizin bilgilerini açığa çıkarır.",
+      "LDAP Injection saldırılarına açık uygulamalar bulunabilir.",
+      "Şifrelenmemiş LDAP trafiği dinlenebilir (MITM).",
+      "CVE-2021-44228 (Log4Shell) LDAP üzerinden tetiklenebilir."
+    ],
+    "recommendation": "LDAPS (port 636) kullanın. Anonim erişimi kısıtlayın. Gelen sorguları doğrulayın."
+  },
+  "443": {
+    "service": "HTTPS (HTTP Secure)",
+    "risk": "DÜŞÜK",
+    "vulnerabilities": [
+      "Eski TLS sürümleri (TLS 1.0/1.1, SSL) bilinen açıklar içerir (POODLE, BEAST, DROWN).",
+      "Yanlış yapılandırılmış SSL sertifikaları MITM saldırılarına olanak tanır.",
+      "Heartbleed (CVE-2014-0160): OpenSSL bellek sızıntısı açığı.",
+      "Weak cipher suites kullanımı şifrelemeyi zayıflatır."
+    ],
+    "recommendation": "Yalnızca TLS 1.2+ kullanın. Sertifikaları güncel tutun. SSL Labs ile yapılandırmayı test edin."
+  },
+  "445": {
+    "service": "SMB (Server Message Block) - Direct",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "CVE-2017-0144: EternalBlue açığı (WannaCry, NotPetya).",
+      "CVE-2020-0796: SMBGhost - Windows 10 uzaktan kod çalıştırma.",
+      "Ransomware saldırıları için birincil hedef porttur.",
+      "Pass-the-Hash ve lateral movement saldırılarında kullanılır."
+    ],
+    "recommendation": "İnternete KESİNLİKLE kapatın. SMBv1'i devre dışı bırakın. Tüm kritik yamaları uygulayın."
+  },
+  "512": {
+    "service": "rexec (Remote Execution)",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "Kimlik bilgileri açık metin olarak iletilir.",
+      "Uzaktan komut çalıştırma için ciddi bir güvenlik riski oluşturur.",
+      "Modern sistemlerde hiçbir meşru kullanım senaryosu yoktur.",
+      "Brute-force saldırılarına açıktır."
+    ],
+    "recommendation": "Derhal devre dışı bırakın. SSH ile değiştirin."
+  },
+  "513": {
+    "service": "rlogin (Remote Login)",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "Şifrelenmemiş kimlik doğrulama kullanır.",
+      ".rhosts dosyası güvensiz güven ilişkileri oluşturabilir.",
+      "IP spoofing saldırılarına açıktır.",
+      "Kimliksiz erişime izin verebilir."
+    ],
+    "recommendation": "Derhal devre dışı bırakın. SSH kullanın."
+  },
+  "514": {
+    "service": "RSH / Syslog",
+    "risk": "KRİTİK",
+    "vulnerabilities": [
+      "RSH: Kimlik doğrulamasız uzak komut çalıştırmaya izin verir.",
+      "Syslog (UDP 514): Log injection saldırılarına açık olabilir.",
+      "Syslog verileri şifrelenmez.",
+      ".rhosts güven mekanizması kolayca atlatılabilir."
+    ],
+    "recommendation": "RSH'yi devre dışı bırakın. Syslog için TLS ile syslog-ng veya rsyslog kullanın."
+  },
+  "515": {
+    "service": "LPD (Line Printer Daemon)",
+    "risk": "ORTA",
+    "vulnerabilities": [
+      "Kimlik doğrulama mekanizması zayıf veya yoktur.",
+      "Eski LPD açıkları uzaktan komut çalıştırmaya olanak tanıyabilir.",
+      "Yazıcı spool alanı aşımı DoS'a yol açabilir."
+    ],
+    "recommendation": "Gerekli değilse devre dışı bırakın. Güvenlik duvarı ile erişimi kısıtlayın."
+  },
+  "587": {
+    "service": "SMTP Submission",
+    "risk": "ORTA",
+    "vulnerabilities": [
+      "Zayıf SMTP kimlik doğrulama spam gönderimine izin verebilir.",
+      "STARTTLS kullanılmıyorsa kimlik bilgileri açık iletilir.",
+      "Hesap ele geçirme sonrası spam/phishing merkezi haline gelebilir."
+    ],
+    "recommendation": "SMTP Auth zorunlu kılın. TLS'i şart koşun. Gönderim sınırı uygulayın."
+  },
+  "631": {
+    "service": "IPP (Internet Printing Protocol / CUPS)",
+    "risk": "ORTA",
+    "vulnerabilities": [
+      "CVE-2024-47176: CUPS uzaktan kod çalıştırma açığı (2024).",
+      "Yetkisiz kullanıcılar yazıcı işlerini görüntüleyebilir veya silebilir.",
+      "Ağ üzerinden zararlı belge gönderilebilir."
+    ],
+    "recommendation": "İnternete açık olmamalıdır. CUPS'u güncel tutun. Güvenlik duvarıyla erişimi kısıtlayın."
+  },
+  "993": {
+    "service": "IMAPS (IMAP over SSL)",
+    "risk": "DÜŞÜK",
+    "vulnerabilities": [
+      "Sertifika doğrulama hataları MITM saldırısına olanak tanır.",
+      "Brute-force saldırılarına açıktır.",
+      "Zayıf şifre kullanımı hesap ele geçirilmesine yol açabilir."
+    ],
+    "recommendation": "Güçlü şifre politikası uygulayın. Çok faktörlü kimlik doğrulama (MFA) ekleyin."
+  },
+  "995": {
+    "service": "POP3S (POP3 over SSL)",
+    "risk": "DÜŞÜK",
+    "vulnerabilities": [
+      "Zayıf TLS yapılandırması trafiği ifşa edebilir.",
+      "Brute-force saldırılarına açıktır."
+    ],
+    "recommendation": "Güçlü şifre ve MFA kullanın. Başarısız girişleri izleyin."
+  },
+  "1080": {
+    "service": "SOCKS Proxy",
+    "risk": "YÜKSEK",
+    "vulnerabilities": [
+      "Kimlik doğrulamasız SOCKS proxy, saldırganların anonim trafik yönlendirmesine izin verir.",
+      "Açık proxy olarak kötüye kullanılabilir.",
+      "İç ağa pivoting için kullanılabilir."
+    ],
+    "recommendation": "Kimlik doğrulamayı zorunlu kılın. İnternete açık bırakmayın."
+  }
+}

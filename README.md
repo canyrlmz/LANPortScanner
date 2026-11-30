@@ -1,57 +1,49 @@
-LAN Port Scanner v1.0 - Zafiyet Eşleştirmeli Ağ Tarayıcı
-Bu proje, Python standart kütüphanesi kullanılarak geliştirilmiş, yüksek performanslı, çok iş parçacıklı (multi-threaded) ve bloklamasız (non-blocking) bir TCP port tarayıcısıdır. Araç, hedef sistemlerdeki açık portları tespit etmekle kalmaz, aynı zamanda servis banner'larını yakalar ve yerel bir JSON veritabanı üzerinden bilinen CVE zafiyetleri ile risk analizlerini raporlar.
+# LAN Port Scanner — Zafiyet Eşleştirmeli Ağ Tarayıcı
 
-Teknik Mimari ve Performans
-Tarayıcı, geleneksel ardışık tarama yöntemlerinin aksine iki temel optimizasyon üzerine kuruludur:
+Python standart kütüphanesiyle yazılmış, çok iş parçacıklı ve bloklamasız (non-blocking) bir TCP port tarayıcısı. Açık portları bulur, servis banner'larını yakalar ve yerel bir JSON veritabanı üzerinden bilinen zafiyetlerle eşleştirip risk raporu çıkarır.
 
-Bloklamasız Soketler (Non-blocking I/O): select modülü kullanılarak işletim sistemi seviyesinde soket yönetimi yapılır. Bir bağlantının zaman aşımına (timeout) uğraması diğer iş parçacıklarının çalışmasını engellemez.
+## Teknik mimari
 
-Thread Pool Ölçeklendirme: concurrent.futures.ThreadPoolExecutor ile 1000 iş parçacığına kadar paralel tarama yapılabilir. Bu sayede 1024 portluk bir tarama yerel ağlarda ~1 saniye civarında tamamlanır.
+- **Bloklamasız soketler:** `select` ile soket yönetimi yapılır; zaman aşımına uğrayan bir bağlantı diğer iş parçacıklarını bekletmez.
+- **Thread pool:** `concurrent.futures.ThreadPoolExecutor` ile 1000 iş parçacığına kadar paralel tarama. Yerel ağda 1024 portluk tarama ~1 saniye sürer.
 
-Öne Çıkan Özellikler
-Gelişmiş Zafiyet Analizi: vulnerabilities.json dosyası üzerinden port numaralarına göre kritiklik seviyesi, zafiyet açıklamaları ve güvenlik önerileri sunulur.
+## Özellikler
 
-Banner Grabbing: Açık portlardaki servislerden sürüm ve protokol bilgilerini otomatik olarak yakalar.
+- **Zafiyet analizi:** `vulnerabilities.json` üzerinden port bazında kritiklik seviyesi, açıklama ve öneri.
+- **Banner grabbing:** Açık portlardaki servislerden sürüm ve protokol bilgisi.
+- **Esnek hedefleme:** Tekil IP, hostname veya CIDR bloğu (ör. `192.168.1.0/24`).
+- **Terminal desteği:** Windows ve Linux'ta ANSI renkleri ve ilerleme çubuğu.
 
-Esnek Hedefleme: Tekil IP adresleri, hostname'ler veya CIDR blokları (örn: 192.168.1.0/24) taranabilir.
+## Kurulum ve kullanım
 
-Platform Uyumluluğu: Windows ve Linux terminallerinde ANSI renk desteği ve temiz ilerleme çubuğu (progress bar) sunar.
+Dış bağımlılık yok (nmap, scapy vb. gerekmez); yalnızca Python 3 yeterli.
 
-Kurulum ve Kullanım
-Herhangi bir dış bağımlılık (nmap, scapy vb.) gerektirmez. Sadece Python 3.x gereklidir.
+```bash
+git clone https://github.com/canyrlmz/LANPortScanner.git
+cd LANPortScanner
+python port_scanner.py <HEDEF> [SEÇENEKLER]
+```
 
-Bash
+| Parametre | Açıklama | Varsayılan |
+|---|---|---|
+| `target` | IP adresi, CIDR bloğu veya hostname | — |
+| `-p`, `--ports` | Port aralığı | `1-1024` |
+| `-w`, `--workers` | İş parçacığı sayısı | `1000` |
+| `-t`, `--timeout` | Soket zaman aşımı (sn) | `0.5` |
+| `-V`, `--vuln-db` | Zafiyet veritabanı yolu | `vulnerabilities.json` |
 
-git clone https://github.com/kullaniciadi/lan-port-scanner.git
-cd lan-port-scanner
-Parametreler
-Bash
+Örnek:
 
-python port_scanner.py [HEDEF] [SEÇENEKLER]
-target: IP adresi, CIDR bloğu veya hostname.
-
--p, --ports: Port aralığı (Varsayılan: 1-1024).
-
--w, --workers: Thread sayısı (Varsayılan: 1000).
-
--t, --timeout: Soket zaman aşımı (Varsayılan: 0.5s).
-
--V, --vuln-db: Zafiyet veritabanı yolu.
-
-Örnek Çalıştırma
-Bash
-
+```bash
 python port_scanner.py 192.168.1.1 -p 1-1024 -w 1000 -t 0.5
-Örnek Çıktı
-Tarama sonucunda bulunan servislerin risk analizi şu şekilde sunulur:
+```
 
-Port 23 (Telnet): KRİTİK risk, şifrelenmemiş trafik uyarısı.
+## Örnek çıktı
 
-Port 22 (SSH): ORTA risk, brute-force ve sürüm bilgisi uyarısı.
+- **Port 23 (Telnet):** KRİTİK — şifrelenmemiş trafik.
+- **Port 22 (SSH):** ORTA — brute-force ve sürüm bilgisi sızıntısı.
+- **Port 631 (IPP):** ORTA — CVE-2024-47176 (RCE).
 
-Port 631 (IPP): ORTA risk, CVE-2024-47176 RCE uyarısı.
+## Sorumluluk reddi
 
-Sorumluluk Reddi
-Bu araç yalnızca eğitim ve siber güvenlik testleri (sızma testleri) amacıyla geliştirilmiştir. Yetkisiz ağlarda tarama yapmak yasa dışıdır. Kullanım sırasında oluşabilecek hukuki sorunlardan geliştirici sorumlu tutulamaz.
-
-Aşağıdaki interaktif araç, tarayıcınızın kullandığı parametrelerin (zaman aşımı ve iş parçacığı sayısı) tarama hızı ve ağ güvenilirliği üzerindeki etkisini anlamanıza yardımcı olur.
+Bu araç eğitim ve yetkili güvenlik testleri için geliştirilmiştir. Yalnızca sahibi olduğunuz veya test izniniz bulunan ağları tarayın; yetkisiz tarama yasa dışıdır.
